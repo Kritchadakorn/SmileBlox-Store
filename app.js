@@ -1,8 +1,8 @@
 // ==========================================
 // 1. ตั้งค่าการเชื่อมต่อ Supabase (ใส่ค่าจริงของคุณตรงนี้)
 // ==========================================
-const SUPABASE_URL = 'https://wdibqvbwurkjollkgiiz.supabase.co'; // <-- วาง Project URL ของคุณ
-const SUPABASE_ANON_KEY = 'sb_publishable_UpAZILQkyfc6kYRJfQIYvQ_Lz103Odf';         // <-- วาง anon public key ของคุณ
+const SUPABASE_URL = 'https://ilqysmlcdwlmopnpjune.supabase.co'; // <-- วาง Project URL ของคุณ
+const SUPABASE_ANON_KEY = 'sb_publishable_qLioplt0zVqgcmDoO_s02g_Y4KK9zMm';         // <-- วาง anon public key ของคุณ
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
