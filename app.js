@@ -494,6 +494,64 @@ function renderProducts() {
             </div>
         </div>
     `).join('');
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+    renderPagination(totalPages);
+}
+function renderPagination(totalPages) {
+    const wrapper = document.getElementById('pagination-wrapper');
+    const prevBtn = document.getElementById('prev-page-btn');
+    const nextBtn = document.getElementById('next-page-btn');
+    const numbersContainer = document.getElementById('pagination-numbers');
+    const curLabel = document.getElementById('current-page-label');
+    const totLabel = document.getElementById('total-pages-label');
+
+    if (!wrapper) return;
+
+    // ซ่อนแถบเปลี่ยนหน้าถ้าสินค้ามีไม่เกิน 1 หน้า (น้อยกว่าหรือเท่ากับ 25 ชิ้น)
+    // *หากอยากให้โชว์ปุ่มตลอดแม้มีแค่ 1 หน้า ให้ลบ 4 บรรทัดนี้ออกครับ*
+    if (totalPages <= 1) {
+        wrapper.classList.add('hidden');
+        return;
+    }
+
+    wrapper.classList.remove('hidden');
+    if (curLabel) curLabel.textContent = currentPage;
+    if (totLabel) totLabel.textContent = totalPages;
+
+    prevBtn.disabled = currentPage <= 1;
+    nextBtn.disabled = currentPage >= totalPages;
+
+    let pages = [];
+    if (totalPages <= 7) {
+        for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+        pages.push(1);
+        if (currentPage > 3) pages.push('...');
+        const start = Math.max(2, currentPage - 1);
+        const end = Math.min(totalPages - 1, currentPage + 1);
+        for (let i = start; i <= end; i++) pages.push(i);
+        if (currentPage < totalPages - 2) pages.push('...');
+        pages.push(totalPages);
+    }
+
+    numbersContainer.innerHTML = pages.map(page => {
+        if (page === '...') return `<span class="px-2 py-1 text-sm text-slate-400">...</span>`;
+        const isActive = page === currentPage;
+        const btnStyle = isActive
+            ? 'bg-[#b91c1c] text-white font-bold shadow-sm border-[#b91c1c]'
+            : 'bg-slate-50 text-slate-700 hover:bg-red-50 hover:text-[#b91c1c] border-slate-200 font-medium';
+        return `<button onclick="changePage(${page})" class="min-w-[36px] h-9 px-3 rounded-xl text-sm border transition cursor-pointer ${btnStyle}">${page}</button>`;
+    }).join('');
+}
+
+function changePage(newPage) {
+    currentPage = newPage;
+    renderProducts();
+    const catalogEl = document.getElementById('catalog');
+    if (catalogEl) {
+        window.scrollTo({ top: catalogEl.offsetTop - 90, behavior: 'smooth' });
+    }
 }
 
 function setCategory(cat) {
