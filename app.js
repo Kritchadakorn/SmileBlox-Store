@@ -655,7 +655,7 @@ let suggestions = [];
 
 async function fetchSuggestionsFromSupabase() {
     const listEl = document.getElementById('suggestion-list');
-    if (!listEl || SUPABASE_URL.includes('YOUR-PROJECT-ID')) return;
+    if (!listEl) return;
 
     const { data, error } = await supabaseClient
         .from('suggestions')
@@ -663,7 +663,8 @@ async function fetchSuggestionsFromSupabase() {
         .order('created_at', { ascending: false });
 
     if (error) {
-        console.error('Fetch Suggestions Error:', error);
+        console.error('Supabase Fetch Suggestions Error:', error);
+        showToast('โหลดข้อเสนอแนะไม่สำเร็จ: ' + error.message);
         return;
     }
 
@@ -728,12 +729,13 @@ async function handleAddSuggestion(e) {
         .insert([{ username, message }]);
 
     if (error) {
-        showToast('ส่งข้อเสนอแนะไม่สำเร็จ: ' + error.message);
+        console.error('Supabase Insert Suggestion Error:', error);
+        showToast('ส่งไม่สำเร็จ: ' + error.message);
         return;
     }
 
     document.getElementById('suggestion-form').reset();
-    showToast('ส่งข้อเสนอแนะเรียบร้อยแล้ว ขอบคุณสำหรับความคิดเห็นครับ!');
+    showToast('ส่งข้อเสนอแนะลงฐานข้อมูลเรียบร้อยแล้ว!');
     await fetchSuggestionsFromSupabase();
 }
 
@@ -744,7 +746,7 @@ async function deleteSuggestion(id) {
         .eq('id', id);
 
     if (error) {
-        showToast('ลบข้อเสนอแนะไม่สำเร็จ: ' + error.message);
+        showToast('ลบไม่สำเร็จ: ' + error.message);
         return;
     }
 
@@ -752,97 +754,34 @@ async function deleteSuggestion(id) {
     await fetchSuggestionsFromSupabase();
 }
 
-function renderSuggestions() {
-    const listEl = document.getElementById('suggestion-list');
-    const countEl = document.getElementById('sug-count');
-    if (!listEl) return;
-
-    if (countEl) countEl.textContent = suggestions.length;
-
-    if (suggestions.length === 0) {
-        listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">ยังไม่มีข้อเสนอแนะในขณะนี้</div>`;
-        return;
-    }
-
-    listEl.innerHTML = suggestions.map(item => `
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-red-200 transition group">
-            <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-full bg-[#161b26] text-white font-bold text-xs flex items-center justify-center uppercase shrink-0">
-                        ${escapeHTML(item.username.slice(0, 2))}
-                    </div>
-                    <div>
-                        <span class="font-bold text-sm text-slate-800">${escapeHTML(item.username)}</span>
-                        <span class="block text-[11px] text-slate-400">${escapeHTML(item.date)}</span>
-                    </div>
-                </div>
-                ${isAdminLoggedIn ? `
-                <button onclick="deleteSuggestion('${item.id}')" title="ลบข้อความ"
-                        class="text-slate-400 hover:text-red-600 text-xs p-1.5 transition cursor-pointer">
-                    <i class="fa-solid fa-trash-can"></i>
-                </button>` : ''}
-            </div>
-            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed pl-11">${escapeHTML(item.message)}</p>
-        </div>
-    `).join('');
-}
-
-function handleAddSuggestion(e) {
-    e.preventDefault();
-    const username = document.getElementById('sug-username').value.trim();
-    const message = document.getElementById('sug-message').value.trim();
-    if (!username || !message) return;
-
-    const now = new Date();
-    const dateStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' +
-                    now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
-
-    suggestions.unshift({ id: 'SUG-' + Date.now(), username, message, date: dateStr });
-    localStorage.setItem('smilebloxz_suggestions', JSON.stringify(suggestions));
-    renderSuggestions();
-    document.getElementById('suggestion-form').reset();
-    showToast('ส่งข้อเสนอแนะเรียบร้อยแล้ว ขอบคุณสำหรับความคิดเห็นครับ!');
-}
-
-function deleteSuggestion(id) {
-    suggestions = suggestions.filter(s => s.id !== id);
-    localStorage.setItem('smilebloxz_suggestions', JSON.stringify(suggestions));
-    renderSuggestions();
-    showToast('ลบข้อเสนอแนะแล้ว');
-}
-
 // ==========================================
-// 8. Utilities & Event Listeners
+// 8. ฟังก์ชันเสริม (Toast, Escape HTML, เริ่มทำงาน)
 // ==========================================
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    if (!toast || !toastMsg) return;
+
+    toastMsg.textContent = msg;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+    }, 3200);
+}
+
 function escapeHTML(str) {
-    return String(str).replace(/[&<>'"]/g, tag => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-    }[tag]));
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
-
-function showToast(message) {
-    const container = document.getElementById('toast-container');
-    const toast = document.createElement('div');
-    toast.className = 'bg-[#161b26] text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2.5 transition-all transform translate-y-2 opacity-0';
-    toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> <span>${escapeHTML(message)}</span>`;
-    container.appendChild(toast);
-    requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
-    setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-    }, 3000);
-}
-
-window.addEventListener('click', (e) => {
-    if (e.target === document.getElementById('detail-modal')) closeDetailModal();
-    if (e.target === document.getElementById('login-modal')) closeLoginModal();
-    if (e.target === document.getElementById('admin-modal')) closeAdminModal();
-});
 
 window.addEventListener('DOMContentLoaded', () => {
     renderCategoryTabs();
     updateAdminUIState();
-    renderSuggestions();
     fetchProductsFromSupabase();
     fetchSuggestionsFromSupabase();
 });
