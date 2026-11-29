@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก | SmileBloxZ - คลังเสื้อผ้ากลุ่ม Roblox</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Supabase JS SDK v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#b91c1c',
+                            crimson: '#dc2626',
+                            dark: '#161b26',
+                            slate: '#1e2336',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Prompt', 'Kanit', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* พื้นหลัง Hero Banner ฉากเมืองกลางคืน + สายฟ้าสีแดง + เงาตัวละคร Roblox (SVG Data URI) */
+        .hero-bg {
+            background-color: #090c14;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(220, 38, 38, 0.22) 0%, rgba(15, 23, 42, 0.65) 58%, rgba(9, 13, 22, 0.94) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 600' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='skyGlow' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23dc2626' stop-opacity='0.65'/%3E%3Cstop offset='45%25' stop-color='%237f1d1d' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2307090f' stop-opacity='1'/%3E%3C/radialGradient%3E%3Cfilter id='neonRed' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='6' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Crect width='1600' height='600' fill='%2307090f'/%3E%3Crect width='1600' height='600' fill='url(%23skyGlow)'/%3E%3Cg fill='%23111622' stroke='%231e293b' stroke-width='2'%3E%3Crect x='40' y='140' width='180' height='460'/%3E%3Crect x='240' y='210' width='150' height='390'/%3E%3Crect x='410' y='260' width='120' height='340'/%3E%3Crect x='1070' y='250' width='130' height='350'/%3E%3Crect x='1220' y='190' width='170' height='410'/%3E%3Crect x='1410' y='120' width='160' height='480'/%3E%3C/g%3E%3Cg fill='%23ef4444' opacity='0.18'%3E%3Crect x='70' y='170' width='120' height='12'/%3E%3Crect x='70' y='200' width='120' height='12'/%3E%3Crect x='265' y='240' width='100' height='10'/%3E%3Crect x='1245' y='220' width='120' height='10'/%3E%3Crect x='1435' y='150' width='110' height='12'/%3E%3C/g%3E%3Cg stroke='%23fca5a5' stroke-width='3' fill='none' filter='url(%23neonRed)' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='520,0 590,130 550,170 670,310 630,360 720,480'/%3E%3Cpolyline points='1080,0 1000,140 1045,180 930,320 975,365 890,490'/%3E%3Cpolyline points='440,390 560,350 610,390 730,340'/%3E%3Cpolyline points='1160,380 1030,345 980,385 870,335'/%3E%3C/g%3E%3Cg transform='translate(800, 330)'%3E%3Cpolygon points='-95,-110 95,-110 135,270 -135,270' fill='%23090b10' stroke='%23dc2626' stroke-width='2'/%3E%3Crect x='-70' y='30' width='62' height='240' rx='6' fill='%23121622' stroke='%23334155' stroke-width='2'/%3E%3Crect x='8' y='30' width='62' height='240' rx='6' fill='%23121622' stroke='%23334155' stroke-width='2'/%3E%3Crect x='-135' y='-125' width='52' height='155' rx='8' transform='rotate(10 -110 -50)' fill='%23121622' stroke='%23ef4444' stroke-width='2.5'/%3E%3Crect x='83' y='-125' width='52' height='155' rx='8' transform='rotate(-10 110 -50)' fill='%23121622' stroke='%23ef4444' stroke-width='2.5'/%3E%3Crect x='-75' y='-130' width='150' height='160' rx='10' fill='%230f131d' stroke='%23475569' stroke-width='2'/%3E%3Cpolygon points='-42,-95 42,-95 0,-30' fill='none' stroke='%23ef4444' stroke-width='3' opacity='0.8'/%3E%3Crect x='-48' y='-225' width='96' height='88' rx='18' fill='%231e2433'/%3E%3Cpath d='M-58,-185 Q-65,-245 0,-245 Q65,-245 58,-185 Q45,-205 0,-200 Q-45,-205 -58,-185 Z' fill='%23090b10'/%3E%3Cg filter='url(%23neonRed)'%3E%3Cline x1='-95' y1='-182' x2='95' y2='-182' stroke='%23ef4444' stroke-width='4'/%3E%3Ccircle cx='-20' cy='-182' r='4' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='-182' r='4' fill='%23ffffff'/%3E%3C/g%3E%3Cpath d='M-110,-60 Q-40,-20 20,-75 T120,-30' stroke='%23ff5555' stroke-width='4' fill='none' filter='url(%23neonRed)'/%3E%3Cpath d='M-130,20 Q-30,60 40,10 T135,50' stroke='%23ff5555' stroke-width='3.5' fill='none' filter='url(%23neonRed)'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* เอฟเฟกต์แสงไฟสีแดงเรืองรอง */
+        .red-glow {
+            text-shadow: 0 0 25px rgba(239, 68, 68, 0.55);
+        }
+
+        /* แอนิเมชันการ์ดเสื้อ */
+        .product-card {
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(220, 38, 38, 0.12);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.06);
+        }
+
+        .product-img {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* แอนิเมชันสั่นเมื่อใส่รหัสผ่านผิด */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-6px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-red-600 selection:text-white">
+
+    <!-- Toast Notification (แทน alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. Top Bar สีแดงเข้ม (#b91c1c) -->
+    <div class="bg-[#b91c1c] text-white text-xs sm:text-sm py-2 px-4 border-b border-red-800/60">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-medium">ยินดีต้อนรับสู่กลุ่ม SmileBloxZ | สมาชิก <strong
+                        class="font-semibold">2,676+</strong> คน</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden md:inline-flex items-center gap-1.5 text-red-100">
+                    <i class="fa-regular fa-calendar text-xs"></i> Founded in February 26, 2020
+                </span>
+                <a href="https://www.roblox.com/communities" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 bg-red-900/60 hover:bg-red-950 px-3 py-0.5 rounded-full text-xs font-medium transition">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ไปที่กลุ่ม Roblox
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Navbar สีขาวสะอาดตา (อ้างอิงโครงสร้าง smlx.html) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="Logo.jpg" alt="SmileBloxZ Logo"
+                    class="w-11 h-11 rounded-full object-cover border-2 border-[#b91c1c] shadow-sm group-hover:scale-105 transition-transform">
+                <div class="flex flex-col">
+                    <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#b91c1c] leading-none">
+                        SMILEBLOX
+                    </span>
+                    <span class="text-[10px] font-medium text-slate-400 tracking-widest uppercase mt-0.5">
+                        Roblox Group Store
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-2 lg:gap-4">
+                <a href="#"
+                    class="px-4 py-2 rounded-full bg-[#b91c1c] text-white text-sm font-medium shadow-sm transition">
+                    หน้าแรก
+                </a>
+                <a href="#catalog"
+                    class="px-4 py-2 rounded-full text-slate-600 hover:text-[#b91c1c] hover:bg-red-50 text-sm font-medium transition flex items-center gap-1">
+                    คอลเลกชันเสื้อผ้า
+                </a>
+                <a href="#about-group"
+                    class="px-4 py-2 rounded-full text-slate-600 hover:text-[#b91c1c] hover:bg-red-50 text-sm font-medium transition flex items-center gap-1">
+                    เกี่ยวกับกลุ่ม
+                </a>
+                <a href="#suggestions-section"
+                    class="px-4 py-2 rounded-full text-slate-600 hover:text-[#b91c1c] hover:bg-red-50 text-sm font-medium transition">
+                    ข้อเสนอแนะ
+                </a>
+                <a href="#footer-contact"
+                    class="px-4 py-2 rounded-full text-slate-600 hover:text-[#b91c1c] hover:bg-red-50 text-sm font-medium transition">
+                    ติดต่อเรา
+                </a>
+
+                <!-- ปุ่ม Admin Login / สถานะ Admin สีเข้ม -->
+                <button id="desktop-admin-btn" onclick="handleAdminNavClick()"
+                    class="ml-2 inline-flex items-center gap-2 bg-[#161b26] hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium shadow-sm transition active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-lock text-xs text-red-400"></i>
+                    <span>Admin</span>
+                </button>
+            </nav>
+
+            <!-- Mobile Menu & Admin Button -->
+            <div class="flex items-center gap-2 md:hidden">
+                <button id="mobile-admin-btn" onclick="handleAdminNavClick()"
+                    class="inline-flex items-center gap-1.5 bg-[#161b26] text-white px-3 py-2 rounded-xl text-xs font-medium shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-lock text-red-400"></i>
+                    <span>Admin</span>
+                </button>
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+                    class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#" onclick="toggleMobileMenu()"
+                class="block px-4 py-2.5 rounded-xl bg-red-50 text-[#b91c1c] font-semibold text-sm">หน้าแรก</a>
+            <a href="#catalog" onclick="toggleMobileMenu()"
+                class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium text-sm">คอลเลกชันเสื้อผ้า</a>
+            <a href="#about-group" onclick="toggleMobileMenu()"
+                class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium text-sm">เกี่ยวกับกลุ่ม
+                SmileBloxZ</a>
+            <a href="#footer-contact" onclick="toggleMobileMenu()"
+                class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 font-medium text-sm">ติดต่อเรา</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Banner -->
+    <section class="hero-bg relative overflow-hidden py-20 sm:py-28 lg:py-32 text-center text-white">
+        <!-- เส้นสายฟ้า/แสงแดงตกแต่งพื้นหลัง -->
+        <div class="absolute inset-0 pointer-events-none opacity-30">
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-red-600/30 rounded-full blur-[110px]">
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
+            <div
+                class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-semibold tracking-widest uppercase text-red-200 mb-4">
+                <i class="fa-solid fa-bolt text-red-400"></i> ROBLOX GROUP • BY XyrC
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase red-glow">
+                SMILEBLOX
+            </h1>
+
+            <!-- ขีดเส้นใต้สีแดงตามต้นแบบ -->
+            <div class="w-16 h-1.5 bg-[#ef4444] mx-auto my-5 rounded-full shadow-[0_0_15px_rgba(239,68,68,0.8)]"></div>
+
+            <p class="text-slate-200 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-8">
+                คลังเสื้อผ้าและกางเกงอย่างเป็นทางการของกลุ่ม <span class="font-semibold text-white">SmileBloxZ</span>
+                เลือกชมคอลเลกชันชุดแฟชั่น ชุดนักศึกษา ชุดพละ และชุดอื่นๆได้ในที่เดียว
+            </p>
+
+            <!-- ปุ่ม CTA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+                <a href="#catalog"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold px-7 py-3.5 rounded-2xl shadow-lg shadow-red-600/30 transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-shirt"></i>
+                    <span>ดูคลังเสื้อผ้า</span>
+                </a>
+                <a href="https://www.roblox.com/communities" target="_blank" rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold px-7 py-3.5 rounded-2xl transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-users"></i>
+                    <span>เข้าร่วมกลุ่ม Roblox</span>
+                </a>
+                <button id="hero-admin-btn" onclick="openAdminModal('add')"
+                    class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold px-7 py-3.5 rounded-2xl transition transform hover:-translate-y-0.5 cursor-pointer">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>เพิ่มเสื้อผ้า / จัดการหมวดหมู่</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Store / Catalog Section -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 pb-20">
+
+        <!-- Search & Filter Control Box -->
+        <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-5 sm:p-7 mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-1.5 h-7 bg-[#b91c1c] rounded-full"></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">คลังเสื้อผ้า SmileBloxZ Store</h2>
+                        <span id="role-badge"
+                            class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                            <i class="fa-regular fa-eye mr-1"></i>โหมดผู้ชม
+                        </span>
+                    </div>
+                    <p id="catalog-subtitle" class="text-sm text-slate-500 mt-1 ml-5">
+                        เลือกชมและค้นหาคอลเลกชันเสื้อผ้าของกลุ่ม SmileBloxZ</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <!-- กรองประเภทชุด (ทั้งหมด / เสื้อ / กางเกง) -->
+                    <select id="type-filter" onchange="filterProducts()"
+                        class="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-700 focus:outline-none focus:border-[#b91c1c] cursor-pointer">
+                        <option value="ALL">ทุกประเภทชุด</option>
+                        <option value="Shirt">เสื้อ (Shirt)</option>
+                        <option value="Pants">กางเกง (Pants)</option>
+                    </select>
+
+                    <!-- ช่องค้นหาชื่อชุด -->
+                    <div class="relative w-full sm:w-64">
+                        <i
+                            class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="search-input" oninput="filterProducts()"
+                            placeholder="ค้นหาชื่อเสื้อหรือกางเกง..."
+                            class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-[#b91c1c] transition">
+                        <button id="clear-search" onclick="clearSearch()"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                            <i class="fa-solid fa-circle-xmark text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- ปุ่มเพิ่มชุดด่วน (แสดงเฉพาะ Admin) -->
+                    <button id="bar-add-item-btn" onclick="openAdminModal('add')"
+                        class="hidden inline-flex items-center justify-center gap-2 bg-[#b91c1c] hover:bg-red-800 text-white text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-sm transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>เพิ่มเสื้อ/กางเกง</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ปุ่มกรองหมวดหมู่แบบไดนามิก + ปุ่มเพิ่มหมวดหมู่ (เฉพาะ Admin) -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-5">
+                <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+                    <!-- ปุ่มหมวดหมู่จะถูกสร้างด้วย JavaScript -->
+                </div>
+
+                <div class="text-xs sm:text-sm text-slate-500 font-medium">
+                    แสดง <span id="item-count" class="text-[#b91c1c] font-bold">0</span> รายการ
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid แสดงการ์ดเสื้อผ้า (Product Cards) -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- การ์ดจะถูกสร้างด้วย JavaScript -->
+        </div>
+
+        <!-- Empty State กรณียังไม่มีสินค้าในคลังเลย (แยกข้อความ Viewer vs Admin) -->
+        <div id="initial-empty-state"
+            class="hidden bg-white rounded-3xl border-2 border-dashed border-slate-200 p-10 sm:p-16 text-center my-4 shadow-sm">
+            <div
+                class="w-20 h-20 bg-red-50 text-[#b91c1c] rounded-3xl flex items-center justify-center mx-auto mb-5 text-3xl shadow-inner">
+                <i class="fa-solid fa-shirt"></i>
+            </div>
+            <h3 id="empty-state-title" class="text-xl sm:text-2xl font-extrabold text-slate-800">
+                ยังไม่มีรายการเสื้อผ้าในขณะนี้</h3>
+            <p id="empty-state-desc"
+                class="text-sm sm:text-base text-slate-500 max-w-md mx-auto mt-2 mb-7 leading-relaxed">
+                ทางกลุ่ม SmileBloxZ กำลังเตรียมอัปเดตคอลเลกชันเสื้อผ้าใหม่เร็วๆ นี้ โปรดติดตามได้เลยครับ!
+            </p>
+            <!-- ปุ่มจัดการสำหรับ Admin เท่านั้น -->
+            <div id="empty-state-admin-actions" class="hidden flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="openAdminModal('add')"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#b91c1c] hover:bg-red-800 text-white text-sm font-semibold rounded-2xl shadow-lg shadow-red-600/20 transition cursor-pointer">
+                    <i class="fa-solid fa-plus"></i> เพิ่มเสื้อผ้าชิ้นแรกเลย
+                </button>
+                <button onclick="openAdminModal('categories')"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-2xl transition cursor-pointer">
+                    <i class="fa-solid fa-folder-plus"></i> สร้างหมวดหมู่ใหม่
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty State กรณีค้นหาหรือกรองแล้วไม่พบ -->
+        <div id="search-empty-state"
+            class="hidden bg-white rounded-3xl border border-slate-200/80 p-12 text-center my-6">
+            <div
+                class="w-16 h-16 bg-slate-100 text-slate-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">ไม่พบรายการเสื้อผ้าที่ค้นหา</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-5">ลองเปลี่ยนคำค้นหา หรือเลือกดูหมวดหมู่ทั้งหมด</p>
+            <button onclick="resetFilters()"
+                class="px-5 py-2.5 bg-[#b91c1c] hover:bg-red-800 text-white text-sm font-medium rounded-xl transition cursor-pointer">
+                แสดงชุดทั้งหมด
+            </button>
+        </div>
+
+    </main>
+    <!-- 5. ส่วนข้อมูลกลุ่ม (Community Stats & About) -->
+    <section id="about-group" class="bg-white border-t border-slate-200/80 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-[#161b26] rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl">
+                <div
+                    class="absolute -right-20 -top-20 w-80 h-80 bg-red-600/20 rounded-full blur-3xl pointer-events-none">
+                </div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-semibold">
+                            <i class="fa-solid fa-crown"></i> OFFICIAL ROBLOX COMMUNITY
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+                            เกี่ยวกับกลุ่ม <span class="text-red-500">SmileBloxZ</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            "Welcome to SmileBloxZ ยินดีต้อนรับสู่กลุ่ม SmileBloxZ ครับทุกคน!"
+                        </br>คอมมูนิตี้และร้านค้าเสื้อผ้า Roblox สัญชาติไทยโดย <strong class="text-white">XyrC</strong>
+                            รวบรวมแฟชั่นชุดนักศึกษา </br>ชุดช็อป ชุดพละโรงเรียน และชุดไรเดอร์ยอดฮิต
+                            ไว้ให้เลือกแต่งตัวในเกมอย่างมีสไตล์
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <a href="https://www.roblox.com/communities" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 bg-[#dc2626] hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-xl text-sm transition shadow-lg shadow-red-600/25">
+                                <i class="fa-solid fa-up-right-from-square"></i> เปิดหน้ากลุ่มใน Roblox
+                            </a>
+                            <button id="about-admin-btn" onclick="handleAdminNavClick()"
+                                class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white font-medium px-5 py-3 rounded-xl text-sm border border-white/15 transition cursor-pointer">
+                                <i class="fa-solid fa-lock"></i> เข้าสู่ระบบผู้ดูแล (Admin)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-users text-lg"></i>
+                            </div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">2,676+</div>
+                            <div class="text-xs text-slate-400 mt-1">สมาชิกในกลุ่ม (Members)</div>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-user-shield text-lg"></i>
+                            </div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">XyrC</div>
+                            <div class="text-xs text-slate-400 mt-1">ผู้ก่อตั้งกลุ่ม (Owner)</div>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-shirt text-lg"></i>
+                            </div>
+                            <div id="stat-total-items" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+                            <div class="text-xs text-slate-400 mt-1">รายการเสื้อผ้าในคลัง</div>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-folder-open text-lg"></i>
+                            </div>
+                            <div id="stat-total-cats" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+                            <div class="text-xs text-slate-400 mt-1">หมวดหมู่ทั้งหมด</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ส่วนรับข้อเสนอแนะและรีเควสชุดใหม่จากผู้ชม -->
+    <!-- ========================================== -->
+    <section id="suggestions-section" class="bg-slate-50 border-t border-slate-200/80 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+            <!-- กล่องที่ 1: เขียนข้อเสนอแนะของคุณ (กว้างเต็ม max-w-7xl เท่ากล่องคลังเสื้อ) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100">
+                <div class="pb-5 mb-6 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-7 bg-[#b91c1c] rounded-full"></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">เขียนข้อเสนอแนะของคุณ</h2>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-1 ml-5">
+                        อยากให้กลุ่ม SmileBloxZ ทำชุดนักศึกษา ชุดช็อปโรงเรียนไหน หรือมีคำแนะนำเพิ่มเติม
+                        ส่งข้อความบอกได้ที่นี่เลยครับ
+                    </p>
+                </div>
+
+                <form id="suggestion-form" onsubmit="handleAddSuggestion(event)" class="space-y-5">
+                    <!-- เอา grid-cols-2 ออก เพื่อให้ช่องชื่อยาวเต็มกล่องเท่าช่องรายละเอียด -->
+                    <div>
+                        <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">ชื่อใน Roblox
+                            หรือชื่อเล่น *</label>
+                        <input type="text" id="sug-username" required placeholder="เช่น XyrC_Fan หรือ น้องมข."
+                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-[#b91c1c] transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">รายละเอียดข้อเสนอแนะ
+                            *</label>
+                        <textarea id="sug-message" rows="4" required
+                            placeholder="พิมพ์ชื่อมหาวิทยาลัย โรงเรียน สีเสื้อ หรือรายละเอียดที่อยากให้ทำ แนบลิงก์ด้วยจะดีมากครับ..."
+                            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-[#b91c1c] transition resize-none"></textarea>
+                    </div>
+
+                    <div class="flex justify-end pt-1">
+                        <button type="submit"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#b91c1c] hover:bg-red-800 text-white font-semibold py-3.5 px-8 rounded-2xl text-sm shadow-lg shadow-red-600/20 transition transform active:scale-98 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>ส่งข้อเสนอแนะ</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- กล่องที่ 2: ข้อเสนอแนะล่าสุดจากผู้ชม (อยู่ถัดลงมา กว้างเต็ม max-w-7xl เท่ากัน) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-7 bg-[#b91c1c] rounded-full"></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">ข้อเสนอแนะล่าสุดจากผู้ชม</h2>
+                    </div>
+                    <span
+                        class="text-xs sm:text-sm font-semibold bg-red-50 text-[#b91c1c] px-3.5 py-1.5 rounded-full border border-red-100">
+                        ทั้งหมด <span id="sug-count" class="font-bold">0</span> รายการ
+                    </span>
+                </div>
+
+                <div id="suggestion-list" class="space-y-4 max-h-[500px] overflow-y-auto pr-1">
+                    <!-- รายการข้อเสนอแนะจะแสดงตรงนี้ -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer (Full Width เต็มหน้าจอและติดขอบล่างเสมอ) -->
+    <footer id="footer-contact" class="w-full bg-slate-900 text-slate-400 border-t border-slate-800 py-12 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+             <a href="#" class="flex items-center gap-3 group">
+                <img src="Logo.jpg" alt="SmileBloxZ Logo"
+                    class="w-11 h-11 rounded-full object-cover border-2 border-[#b91c1c] shadow-sm group-hover:scale-105 transition-transform">
+                <div class="flex flex-col">
+                <div>
+                    <span class="text-white font-bold tracking-wide text-lg">SMILEBLOXZ</span>
+                    <p class="text-xs text-slate-500">Roblox Clothing Catalog • Created by XyrC</p>
+                    <p class="text-xs text-slate-500">Contact Discord: @_krds.kkerth</p> 
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 text-sm">
+                <a href="#" class="hover:text-white transition">หน้าแรก</a>
+                <a href="#catalog" class="hover:text-white transition">คอลเลกชันเสื้อผ้า</a>
+                <a href="#about-group" class="hover:text-white transition">เกี่ยวกับกลุ่ม</a>
+                <button onclick="openAdminModal()" class="hover:text-red-400 transition cursor-pointer">จัดการร้านค้า
+                    (Admin)</button>
+            </div>
+
+            <div class="text-xs text-slate-500 text-center md:text-right">
+                <p>&copy; 2026 SmileBloxZ Group. All rights reserved.</p>
+                <p class="mt-0.5">Not affiliated with Roblox Corporation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 4.1 PRODUCT DETAIL MODAL (ดูรายละเอียดเสื้อ) -->
+    <!-- ========================================== -->
+    <div id="detail-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+                <div class="flex items-center gap-2">
+                    <span id="modal-badge"
+                        class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-100 text-[#b91c1c]">หมวดหมู่</span>
+                    <span id="modal-type-badge"
+                        class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-200/70 text-slate-700">เสื้อ
+                        (Shirt)</span>
+                </div>
+                <button onclick="closeDetailModal()"
+                    class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                <!-- รูปภาพเสื้อ/กางเกงขนาดใหญ่ -->
+                <div
+                    class="sm:col-span-5 bg-gradient-to-b from-[#1e2336] to-[#111521] rounded-2xl p-4 flex flex-col items-center justify-center relative border border-slate-800 shadow-inner min-h-[240px]">
+                    <img id="modal-image" src="" alt="Preview"
+                        class="max-h-56 w-auto object-contain rounded-xl drop-shadow-lg">
+                </div>
+
+                <!-- รายละเอียดและปุ่มสั่งซื้อ -->
+                <div class="sm:col-span-7 space-y-4">
+                    <div>
+                        <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                            ชื่อเสื้อ</h3>
+                        <p class="text-xs text-slate-500 mt-1">โดยกลุ่ม <span
+                                class="font-semibold text-[#b91c1c]">SmileBloxZ</span> (By XyrC)</p>
+                    </div>
+
+                    <p id="modal-desc"
+                        class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                        คำอธิบายรายละเอียดเสื้อผ้า
+                    </p>
+
+                    <!-- ราคา Robux -->
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <div>
+                            <span class="text-xs text-slate-400 block">ราคาจำหน่าย</span>
+                            <div class="flex items-center gap-1.5 text-2xl font-extrabold text-slate-900">
+                                <svg class="w-6 h-6 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.5 8 12 11.7 5.5 8 12 4.3zM5 9.8l6 3.4v6.5l-6-3.4V9.8zm8 9.9v-6.5l6-3.4v6.5l-6 3.4z" />
+                                </svg>
+                                <span id="modal-price">5</span>
+                                <span class="text-sm font-semibold text-slate-500">Robux</span>
+                            </div>
+                        </div>
+
+                        <button onclick="copyItemName()"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                            <i class="fa-regular fa-copy"></i> คัดลอกชื่อชุด
+                        </button>
+                    </div>
+
+                    <div class="pt-1">
+                        <a id="modal-roblox-link" href="https://www.roblox.com/communities" target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-[#b91c1c] hover:bg-red-800 text-white font-semibold py-3.5 px-5 rounded-2xl shadow-lg shadow-red-600/20 transition">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>ไปที่หน้าสินค้าใน Roblox เพื่อซื้อ</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4.2 ADMIN LOGIN MODAL (เข้าสู่ระบบผู้ดูแล)     -->
+    <!-- ========================================== -->
+    <div id="login-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div id="login-modal-card"
+            class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-100">
+            <!-- Header -->
+            <div class="bg-[#1e2336] px-6 py-6 text-white text-center relative">
+                <button onclick="closeLoginModal()"
+                    class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div
+                    class="w-14 h-14 rounded-2xl bg-[#b91c1c] flex items-center justify-center mx-auto mb-3 shadow-lg shadow-red-600/30 text-2xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-xl font-extrabold tracking-tight">เข้าสู่ระบบผู้ดูแล (Admin)</h3>
+                <p class="text-xs text-slate-300 mt-1">สำหรับจัดการเสื้อผ้าและหมวดหมู่ของกลุ่ม SmileBloxZ</p>
+            </div>
+
+            <!-- Form -->
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <div id="login-error-box"
+                    class="hidden bg-red-50 border border-red-200 text-red-700 text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation text-red-600"></i>
+                    <span id="login-error-text">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชื่อผู้ใช้ (Username)</label>
+                    <div class="relative">
+                        <i
+                            class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="login-username" required autocomplete="username" placeholder="Username"
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:outline-none focus:border-[#b91c1c]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">รหัสผ่าน (Password)</label>
+                    <div class="relative">
+                        <i
+                            class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="password" id="login-password" required autocomplete="current-Password"
+                            placeholder="••••••••"
+                            class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:outline-none focus:border-[#b91c1c]">
+                        <button type="button" onclick="togglePasswordVisibility('login-password', 'login-eye-icon')"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                            <i id="login-eye-icon" class="fa-regular fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="pt-2 flex items-center gap-2.5">
+                    <button type="button" onclick="closeLoginModal()"
+                        class="flex-1 py-2.5 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                        ยกเลิก
+                    </button>
+                    <button type="submit"
+                        class="flex-1 inline-flex items-center justify-center gap-2 bg-[#b91c1c] hover:bg-red-800 text-white font-semibold py-2.5 rounded-xl text-sm shadow-md shadow-red-600/20 transition cursor-pointer">
+                        <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4.3 ADMIN MODAL (เพิ่มรูปเสื้อ/กางเกง & จัดการหมวดหมู่) -->
+    <!-- ========================================== -->
+    <div id="admin-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div
+            class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-100">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-[#161b26] text-white">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center">
+                        <i class="fa-solid fa-sliders text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg leading-none">ระบบจัดการคลังเสื้อผ้า (Admin Panel)
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-1">อัปโหลดรูปภาพเสื้อ/กางเกง เพิ่มหมวดหมู่
+                            และตั้งค่าบัญชีผู้ดูแล</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="handleAdminLogout()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white border border-red-500/30 text-xs font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ
+                    </button>
+                    <button onclick="closeAdminModal()"
+                        class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs ภายใน Admin Modal -->
+            <div class="flex overflow-x-auto border-b border-slate-200 bg-slate-50 px-6 pt-2 gap-2">
+                <button id="tab-btn-add" onclick="switchAdminTab('add')"
+                    class="admin-tab whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#b91c1c] text-[#b91c1c] transition cursor-pointer">
+                    <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>เพิ่มเสื้อ/กางเกงใหม่
+                </button>
+                <button id="tab-btn-categories" onclick="switchAdminTab('categories')"
+                    class="admin-tab whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                    <i class="fa-solid fa-folder-plus mr-1.5"></i>จัดการหมวดหมู่
+                </button>
+                <button id="tab-btn-manage" onclick="switchAdminTab('manage')"
+                    class="admin-tab whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                    <i class="fa-solid fa-list-check mr-1.5"></i>รายการทั้งหมด (<span id="admin-count">0</span>)
+                </button>
+                <button id="tab-btn-security" onclick="switchAdminTab('security')"
+                    class="admin-tab whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                    <i class="fa-solid fa-key mr-1.5"></i>ตั้งค่ารหัสผ่าน
+                </button>
+            </div>
+
+            <!-- Content Scrollable -->
+            <div class="p-6 overflow-y-auto">
+
+ <!-- TAB 1: เพิ่มเสื้อ/กางเกง (วางลิงก์แล้วดึงชื่ออัตโนมัติ) -->
+<div id="admin-tab-add">
+    <form id="add-product-form" onsubmit="handleAddProduct(event)" class="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-4">
+    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+        <i class="fa-solid fa-circle-plus text-[#b91c1c]"></i> เพิ่มรายการเสื้อผ้าใหม่ลงฐานข้อมูล Supabase
+    </h4>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- วางลิงก์ช่องบนสุด ดึงทั้งชื่อและเลข Catalog อัตโนมัติ -->
+        <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">
+                ลิงก์สินค้าใน Roblox (link) * 
+                <span class="text-[11px] font-normal text-emerald-600">(วางลิงก์ปุ๊บ ชื่อชุดและเลข Catalog จะขึ้นอัตโนมัติ)</span>
+            </label>
+            <input type="url" id="new-link" required oninput="autoFillFromRobloxLink(this.value)"
+                   placeholder="วางลิงก์ เช่น https://www.roblox.com/catalog/123456/Lineman-Jacket-V2"
+                   class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อเสื้อผ้า (name) *</label>
+            <input type="text" id="new-name" required placeholder="ขึ้นอัตโนมัติเมื่อวางลิงก์"
+                   class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">เลข Catalog (catalog_id) *</label>
+            <input type="text" id="new-catalog-id" required placeholder="ขึ้นอัตโนมัติเมื่อวางลิงก์"
+                   class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">หมวดหมู่ (category) *</label>
+            <select id="new-category" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+                <option value="University & Shop">ชุดนักศึกษา / ช็อปวิศวะ</option>
+                <option value="School PE">ชุดพละโรงเรียน</option>
+                <option value="Rider">ชุดไรเดอร์ (Delivery)</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ประเภท (item_type) *</label>
+            <select id="new-item-type" class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+                <option value="Classic Shirt">เสื้อ (Classic Shirt)</option>
+                <option value="Classic Pants">กางเกง (Classic Pants)</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ราคา Robux (price) *</label>
+            <input type="number" id="new-price" value="5" min="5" required
+                   class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ลิงก์รูปภาพ Thumbnail (image_url)</label>
+            <input type="url" id="new-image-url" placeholder="https://tr.rbxcdn.com/..."
+                   class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+        </div>
+
+        <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">รายละเอียดชุด (description)</label>
+            <textarea id="new-desc" rows="2" placeholder="เช่น เสื้อช็อปวิศวะ มข. สีเลือดหมู ดีเทลกระเป๋าและตราสัญลักษณ์ครบชุด"
+                      class="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c] resize-none"></textarea>
+        </div>
+    </div>
+
+    <div class="flex justify-end pt-2">
+        <button type="submit" id="save-btn" class="inline-flex items-center gap-2 bg-[#b91c1c] hover:bg-red-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกลง Supabase
+        </button>
+    </div>
+</form>
+</div>
+
+                <!-- TAB 2: จัดการหมวดหมู่ (เพิ่ม / ลบหมวดหมู่) -->
+                <div id="admin-tab-categories" class="hidden space-y-5">
+                    <form onsubmit="handleAddCategory(event)"
+                        class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="new-category-name" required
+                            placeholder="พิมพ์ชื่อหมวดหมู่ใหม่ เช่น ชุดช็อปวิศวะ, ชุดพละ, กางเกง..."
+                            class="flex-1 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+                        <button type="submit"
+                            class="inline-flex items-center justify-center gap-2 bg-[#161b26] hover:bg-slate-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer shrink-0">
+                            <i class="fa-solid fa-plus"></i> เพิ่มหมวดหมู่
+                        </button>
+                    </form>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+                            หมวดหมู่ที่มีอยู่ทั้งหมด (<span id="cat-count-label">0</span>)</h4>
+                        <div id="admin-category-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <!-- รายการหมวดหมู่จะเรนเดอร์ที่นี่ -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: รายการสินค้าทั้งหมด + สำรองข้อมูล -->
+                <div id="admin-tab-manage" class="hidden space-y-4">
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+                        <span class="text-xs text-slate-600 font-medium">สำรองข้อมูลคลังเสื้อผ้าเป็นไฟล์ JSON
+                            เก็บไว้ได้</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="exportCatalogJSON()"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 transition cursor-pointer">
+                                <i class="fa-solid fa-download text-emerald-600"></i> ส่งออกข้อมูล (Backup)
+                            </button>
+                            <label
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 transition cursor-pointer">
+                                <i class="fa-solid fa-upload text-sky-600"></i> นำเข้าข้อมูล
+                                <input type="file" accept=".json" onchange="importCatalogJSON(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="admin-product-list"
+                        class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden max-h-72 overflow-y-auto">
+                        <!-- รายการสินค้าจะเรนเดอร์ที่นี่ -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: ตั้งค่ารหัสผ่าน Admin -->
+                <div id="admin-tab-security" class="hidden">
+                    <form onsubmit="handleUpdateCredentials(event)"
+                        class="max-w-md mx-auto space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200/80">
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-800">เปลี่ยนข้อมูลเข้าสู่ระบบ Admin</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">ข้อมูลใหม่จะถูกบันทึกไว้ในเบราว์เซอร์เครื่องนี้</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้ใช้ใหม่ (Username)
+                                *</label>
+                            <input type="text" id="setting-username" required
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่านใหม่ (New Password)
+                                *</label>
+                            <div class="relative">
+                                <input type="password" id="setting-password" required minlength="4"
+                                    placeholder="ตั้งรหัสผ่านอย่างน้อย 4 ตัวอักษร"
+                                    class="w-full px-3.5 py-2.5 pr-10 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#b91c1c]">
+                                <button type="button"
+                                    onclick="togglePasswordVisibility('setting-password', 'setting-eye-icon')"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                                    <i id="setting-eye-icon" class="fa-regular fa-eye text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex justify-end">
+                            <button type="submit"
+                                class="inline-flex items-center gap-2 bg-[#161b26] hover:bg-slate-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+                                <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูลใหม่
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
