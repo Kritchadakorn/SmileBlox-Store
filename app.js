@@ -649,16 +649,108 @@ function renderAdminList() {
 }
 
 // ==========================================
-// 7. ระบบข้อเสนอแนะจากผู้ชม (Suggestions)
+// 7. ระบบข้อเสนอแนะจากผู้ชม (เชื่อมต่อ Supabase)
 // ==========================================
-let suggestions = JSON.parse(localStorage.getItem('smilebloxz_suggestions')) || [
-    {
-        id: 'SUG-1',
-        username: 'KkuBoy_TH',
-        message: 'อยากได้เสื้อช็อปวิศวะ มข. สีเลือดหมูแบบแขนสั้น เพิ่มอีกสักรุ่นครับ งานสวยมาก!',
-        date: 'วันนี้'
+let suggestions = [];
+
+async function fetchSuggestionsFromSupabase() {
+    const listEl = document.getElementById('suggestion-list');
+    if (!listEl || SUPABASE_URL.includes('YOUR-PROJECT-ID')) return;
+
+    const { data, error } = await supabaseClient
+        .from('suggestions')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        console.error('Fetch Suggestions Error:', error);
+        return;
     }
-];
+
+    suggestions = (data || []).map(row => {
+        const d = new Date(row.created_at);
+        const dateStr = d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' +
+                        d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+        return {
+            id: row.id,
+            username: row.username,
+            message: row.message,
+            date: dateStr
+        };
+    });
+
+    renderSuggestions();
+}
+
+function renderSuggestions() {
+    const listEl = document.getElementById('suggestion-list');
+    const countEl = document.getElementById('sug-count');
+    if (!listEl) return;
+
+    if (countEl) countEl.textContent = suggestions.length;
+
+    if (suggestions.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">ยังไม่มีข้อเสนอแนะในขณะนี้</div>`;
+        return;
+    }
+
+    listEl.innerHTML = suggestions.map(item => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-red-200 transition group">
+            <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-[#161b26] text-white font-bold text-xs flex items-center justify-center uppercase shrink-0">
+                        ${escapeHTML(item.username.slice(0, 2))}
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm text-slate-800">${escapeHTML(item.username)}</span>
+                        <span class="block text-[11px] text-slate-400">${escapeHTML(item.date)}</span>
+                    </div>
+                </div>
+                ${isAdminLoggedIn ? `
+                <button onclick="deleteSuggestion(${item.id})" title="ลบข้อความ"
+                        class="text-slate-400 hover:text-red-600 text-xs p-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>` : ''}
+            </div>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed pl-11">${escapeHTML(item.message)}</p>
+        </div>
+    `).join('');
+}
+
+async function handleAddSuggestion(e) {
+    e.preventDefault();
+    const username = document.getElementById('sug-username').value.trim();
+    const message = document.getElementById('sug-message').value.trim();
+    if (!username || !message) return;
+
+    const { error } = await supabaseClient
+        .from('suggestions')
+        .insert([{ username, message }]);
+
+    if (error) {
+        showToast('ส่งข้อเสนอแนะไม่สำเร็จ: ' + error.message);
+        return;
+    }
+
+    document.getElementById('suggestion-form').reset();
+    showToast('ส่งข้อเสนอแนะเรียบร้อยแล้ว ขอบคุณสำหรับความคิดเห็นครับ!');
+    await fetchSuggestionsFromSupabase();
+}
+
+async function deleteSuggestion(id) {
+    const { error } = await supabaseClient
+        .from('suggestions')
+        .delete()
+        .eq('id', id);
+
+    if (error) {
+        showToast('ลบข้อเสนอแนะไม่สำเร็จ: ' + error.message);
+        return;
+    }
+
+    showToast('ลบข้อเสนอแนะแล้ว');
+    await fetchSuggestionsFromSupabase();
+}
 
 function renderSuggestions() {
     const listEl = document.getElementById('suggestion-list');
@@ -752,4 +844,5 @@ window.addEventListener('DOMContentLoaded', () => {
     updateAdminUIState();
     renderSuggestions();
     fetchProductsFromSupabase();
+    fetchSuggestionsFromSupabase();
 });
