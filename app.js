@@ -24,7 +24,7 @@ let categories = JSON.parse(localStorage.getItem('smilebloxz_categories')) || [
 let products = [];
 let currentCategory = 'ALL';
 let selectedModalItem = null;
-const ITEMS_PER_PAGE = 25;
+const ITEMS_PER_PAGE = 24;
 let currentPage = 1;
 
 // ==========================================
