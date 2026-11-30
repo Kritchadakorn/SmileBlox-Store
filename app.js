@@ -16,9 +16,17 @@ let adminCreds = JSON.parse(localStorage.getItem('smilebloxz_admin_creds')) || {
 let isAdminLoggedIn = sessionStorage.getItem('smilebloxz_is_admin') === 'true';
 
 let categories = JSON.parse(localStorage.getItem('smilebloxz_categories')) || [
-    'ชุดมหาวิทยาลัย & ช็อปวิศวะ',
-    'ชุดพละ/นักเรียน',
-    'ชุดไรเดอร์ (Delivery)'
+                'ทั่วไป',
+                'ยอดฮิตในไทย',
+                'เสื้อวันสงกรานต์',
+                'เสื้อพละโรงเรียน',
+                'เสื้อมหาวิทยาลัย',
+                'เครื่องแบบนักเรียน',
+                'เครื่องแบบข้าราชการ',
+                'เสื้อช็อปวิศวะ/วิทยาลัย',
+                'ชุดพละโรงเรียน',
+                'ชุดพนักงานส่งของ/อาหาร',
+                'ชุดจากซีรีย์/หนัง/ภาพยนตร์'
 ];
 
 let products = [];
@@ -174,8 +182,25 @@ function switchAdminTab(tabName) {
 }
 
 // ==========================================
-// 4. ระบบจัดการหมวดหมู่ (Categories)
+// 4. ระบบจัดการหมวดหมู่ (เชื่อมต่อ Supabase)
 // ==========================================
+async function fetchCategoriesFromSupabase() {
+    const { data, error } = await supabaseClient
+        .from('categories')
+        .select('*')
+        .order('id', { ascending: true });
+
+    if (error) {
+        console.error('Supabase Fetch Categories Error:', error);
+        return;
+    }
+
+    categories = (data || []).map(row => row.name);
+    renderCategoryTabs();
+    renderCategoryOptions();
+    renderAdminCategoryList();
+}
+
 function renderCategoryTabs() {
     const container = document.getElementById('category-tabs');
     if (!container) return;
@@ -205,7 +230,7 @@ function renderCategoryOptions() {
     select.innerHTML = categories.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join('');
 }
 
-function handleAddCategory(e) {
+async function handleAddCategory(e) {
     e.preventDefault();
     const input = document.getElementById('new-category-name');
     const name = input.value.trim();
@@ -216,24 +241,35 @@ function handleAddCategory(e) {
         return;
     }
 
-    categories.push(name);
-    localStorage.setItem('smilebloxz_categories', JSON.stringify(categories));
+    const { error } = await supabaseClient
+        .from('categories')
+        .insert([{ name }]);
+
+    if (error) {
+        showToast('เพิ่มหมวดหมู่ไม่สำเร็จ: ' + error.message);
+        return;
+    }
+
     input.value = '';
-    renderCategoryTabs();
-    renderCategoryOptions();
-    renderAdminCategoryList();
-    showToast(`เพิ่มหมวดหมู่ "${name}" เรียบร้อยแล้ว`);
+    showToast(`เพิ่มหมวดหมู่ "${name}" ลงฐานข้อมูลเรียบร้อยแล้ว`);
+    await fetchCategoriesFromSupabase();
 }
 
-function deleteCategory(catName) {
-    categories = categories.filter(c => c !== catName);
-    localStorage.setItem('smilebloxz_categories', JSON.stringify(categories));
+async function deleteCategory(catName) {
+    const { error } = await supabaseClient
+        .from('categories')
+        .delete()
+        .eq('name', catName);
+
+    if (error) {
+        showToast('ลบหมวดหมู่ไม่สำเร็จ: ' + error.message);
+        return;
+    }
+
     if (currentCategory === catName) currentCategory = 'ALL';
-    renderCategoryTabs();
-    renderCategoryOptions();
-    renderAdminCategoryList();
-    renderProducts();
     showToast(`ลบหมวดหมู่ "${catName}" แล้ว`);
+    await fetchCategoriesFromSupabase();
+    renderProducts();
 }
 
 function renderAdminCategoryList() {
@@ -780,8 +816,8 @@ function escapeHTML(str) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-    renderCategoryTabs();
     updateAdminUIState();
+    fetchCategoriesFromSupabase();
     fetchProductsFromSupabase();
     fetchSuggestionsFromSupabase();
 });
